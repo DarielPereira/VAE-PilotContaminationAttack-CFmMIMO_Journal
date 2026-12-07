@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+data_quick/
+checkpoints_quick/
+results_quick/
+figures_quick/

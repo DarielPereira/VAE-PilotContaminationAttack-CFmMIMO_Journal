@@ -1,0 +1,78 @@
+import matplotlib
+matplotlib.use('Agg')
+
+REF = {'eusipco': 14, 'hoang': 15, 'atiya': 16, 'choudhury': 17, 'rmt': 18, 'mmse': 26, 'koller': 27, 'oas': 28}
+
+NAME_MAP = {
+    'tp_hoang': f"Tot. power [{REF['hoang']}]",
+    'vote_atiya': f"Pow. voting [{REF['atiya']}]",
+    'dnn_choudhury': f"Sup. DNN [{REF['choudhury']}]",
+    'rmt_lmax': f"RMT test [{REF['rmt']}]",
+    'eusipco': f"VAE-KL [{REF['eusipco']}]",
+    'cvae_u': 'cVAE-N (norm. cov.)',
+    'flow_topk': 'Flow-N',
+    'gmm_topk': 'GMM-N',
+    'wflow_topk': 'Flow-W',
+    'wgmm_topk': 'GMM-W',
+    'wvae': 'cVAE-W (whitened)',
+    'fused': 'Proposed',
+    'fused_flow': 'Fusion cVAE-W + Flow-N',
+    'fused_stouffer': 'Proposed, Stouffer fusion',
+    'mp_emp': 'Proposed, empirical threshold',
+    'mp_fflow': 'Proposed est. + fusion with Flow-N',
+    'rmt_raw': f"RMT test [{REF['rmt']}]",
+    'agnostic': f"MMSE [{REF['mmse']}]",
+    'oas': f"OAS [{REF['oas']}]",
+    'gmm_cme': f"GMM est. [{REF['koller']}]",
+    'mp': 'Proposed',
+    'oracle': 'Oracle',
+    'no_attack': 'No attack',
+    'retx_atiya': f"Re-tx [{REF['atiya']}]",
+}
+
+STYLE = {
+    'tp_hoang': dict(color='#17becf', marker='o', ls='--', mfc='none'),
+    'vote_atiya': dict(color='#7f7f7f', marker='s', ls='--', mfc='none'),
+    'dnn_choudhury': dict(color='#ff7f0e', marker='^', ls='-.'),
+    'rmt_lmax': dict(color='#1f77b4', marker='d', ls='--'),
+    'rmt_raw': dict(color='#1f77b4', marker='d', ls='--', mfc='none'),
+    'eusipco': dict(color='#2ca02c', marker='v', ls=':'),
+    'cvae_u': dict(color='#e377c2', marker='>', ls='--', mfc='none'),
+    'flow_topk': dict(color='#8c564b', marker='p', ls=':', mfc='none'),
+    'gmm_topk': dict(color='#9467bd', marker='h', ls=':', mfc='none'),
+    'wflow_topk': dict(color='#8c564b', marker='p', ls='--'),
+    'wgmm_topk': dict(color='#9467bd', marker='h', ls='--'),
+    'wvae': dict(color='#e377c2', marker='o', ls='--', mfc='none'),
+    'fused': dict(color='#d62728', marker='o', ls='-'),
+    'agnostic': dict(color='#1f77b4', marker='s', ls='--', mfc='none'),
+    'oas': dict(color='#9467bd', marker='D', ls='-.'),
+    'gmm_cme': dict(color='#ff7f0e', marker='^', ls='--'),
+    'mp': dict(color='#d62728', marker='o', ls='-'),
+    'oracle': dict(color='k', marker='', ls='-.'),
+    'no_attack': dict(color='#7f7f7f', marker='', ls='-'),
+    'retx_atiya': dict(color='#17becf', marker='x', ls='--'),
+}
+PAPER_STYLE = {
+    'font.family': 'serif',
+    'font.serif': ['Times New Roman', 'Times', 'Nimbus Roman', 'Nimbus Roman No9 L', 'Liberation Serif',
+                   'STIXGeneral', 'DejaVu Serif'],
+    'mathtext.fontset': 'stix',
+    'font.size': 8, 'axes.labelsize': 8, 'xtick.labelsize': 7.5, 'ytick.labelsize': 7.5, 'legend.fontsize': 6.8,
+    'lines.linewidth': 1.4, 'lines.markersize': 4.5, 'lines.markeredgewidth': 1.0, 'axes.linewidth': 0.7,
+    'grid.linewidth': 0.4, 'grid.alpha': 0.6, 'grid.color': '#b0b0b0',
+    'legend.frameon': True, 'legend.framealpha': 1.0, 'legend.edgecolor': 'k', 'legend.fancybox': False,
+    'legend.borderpad': 0.3, 'legend.handlelength': 2.6, 'legend.labelspacing': 0.25,
+    'xtick.direction': 'in', 'ytick.direction': 'in',
+    'pdf.fonttype': 42, 'ps.fonttype': 42,
+    'savefig.bbox': 'tight', 'savefig.pad_inches': 0.02,
+}
+XLABEL = {'p_a': r'Average adversary power $\bar{p}_a$ [mW]', 'A': r'Number of adversaries $A$',
+          'radius': r'Adversary-victim distance [m]', 'pilot_ratio': r'Pilot length ratio $\tau_p/K$',
+          'power_spread': r'Power heterogeneity $s$',
+          'stealth_eps': r'Stealth level $\epsilon$',
+          'whiten_eps': r'Whitened excess $\epsilon_{\mathrm{W}}$',
+          'M': r'Covariance samples $M$', 'top_k': r'Aggregated APs $J$',
+          'r_samples': r'Samples to estimate $\mathbf{R}$'}
+LOG_X = {'A': [1, 2, 3, 5, 10, 20, 40, 60], 'radius': [2, 5, 10, 20, 50, 100], 'power_spread': [1, 3, 10, 30],
+         'stealth_eps': [0.05, 0.1, 0.2, 0.5, 1.0], 'whiten_eps': [0.05, 0.1, 0.2, 0.5, 1.0], 'M': [10, 20, 50, 100, 200], 'top_k': [1, 2, 3, 5, 10, 20, 64],
+         'r_samples': [5, 10, 20, 50, 200, 1000]}
