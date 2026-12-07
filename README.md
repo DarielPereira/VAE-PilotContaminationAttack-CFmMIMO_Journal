@@ -52,3 +52,8 @@ cfpca/
 ## License
 
 MIT
+
+
+## Citation
+
+If you use this code, please cite the paper above. The reference will be updated upon publication.
